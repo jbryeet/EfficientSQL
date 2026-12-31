@@ -1,14 +1,19 @@
 # EfficientSQL
 
-Fine-tuning a small LLM for text-to-SQL with a from-scratch LoRA, then quantizing
-it to run on a laptop CPU.
+Ask a question in plain English and get a database query (SQL) back.
 
-**Status:** setting up. No results yet.
+Example: "Show all students who scored above 80" becomes
+`SELECT * FROM students WHERE score > 80;`
 
-## Setup
+## Why
+Big AI models are good at this but costly to run. This project tests how well
+a small model can do it on a normal laptop.
 
-    python -m venv .venv
-    .venv\Scripts\activate        # Windows (macOS/Linux: source .venv/bin/activate)
-    pip install torch --index-url https://download.pytorch.org/whl/cpu
-    pip install -e ".[dev]"
-    pytest
+## Plan
+1. Measure how well a small model does before training
+2. Train it with LoRA, which updates only a small add-on to the model
+3. Shrink it so it uses less memory and runs faster
+4. Put it online as a web service
+
+
+
