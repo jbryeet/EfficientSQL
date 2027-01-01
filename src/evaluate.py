@@ -28,3 +28,15 @@ WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c)
 SELECT count(*) FROM c
 """
 print(run_query(":memory:", endless, timeout=2))
+
+def score(examples):
+    """examples is a list of (db_path, predicted_sql, gold_sql)."""
+    correct = 0
+    invalid = 0
+    for db_path, predicted_sql, gold_sql in examples:
+        if run_query(db_path, predicted_sql) is None:
+            invalid += 1
+        if is_correct(db_path, predicted_sql, gold_sql):
+            correct += 1
+    total = len(examples)
+    return {"accuracy": correct / total, "invalid_rate": invalid / total}
